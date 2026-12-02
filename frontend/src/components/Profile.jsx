@@ -73,61 +73,66 @@ function Profile({ userid }){
                     onSave={save}
                     onCancel={() => setEditing(false)}
                 /> : (
-    <div className="profilePage">
-        <div className="card">
-        <div className='profileEditButtons'>
-            <button className="editProfileButton" onClick={() => setEditing(true)}>Edit Profile</button>
-            <ProfileAssistant userid={userid} />
+    <div className="profileLayout">
+        <div className='sectionCard profileHeader'>
+            <div className="avatar">👤</div>
+            <div className='profileHeaderText'>
+                <h2 className='pageTitle'>{profile.name}, {profile.age}</h2>
+                <p className='username'>@{profile.username}</p>
+            </div>
+            <div className='headerButtons'>
+                <button className="appButton btnPrimary" onClick={() => setEditing(true)}>Edit Profile</button>
+                <ProfileAssistant userid={userid} />
+            </div>
         </div>
-        <div className="profilePicture">👤</div>
-        <h2>{profile.name}, {profile.age}</h2>
-        <div className="profileSection">
-            <h3>My Bio</h3>
+        <div className="sectionCard">
+            <h3 className='sectionTitle'>My Bio</h3>
             <p className='bioText'>{profile.bio ? profile.bio: "No bio set"}</p>
         </div>
-        <div className="profileSection">
-            <h3>My Availability</h3>
+        <div className="sectionCard">
+            <h3 className='sectionTitle'>My Availability</h3>
             <div className='tagList'>
                 {availability.length === 0 ? <p>None Selected</p>: 
                     availability.map((slot) => (
-                        <span className="profileTag" key ={`${slot.day} ${slot.period}`}>
+                        <span className="appTag" key ={`${slot.day} ${slot.period}`}>
                             {slot.day} {slot.period}
                         </span>
                     ))
                 }
             </div>
         </div>
-        <div className="profileSection">
-            <h3>My Interests</h3>
+        <div className="sectionCard">
+            <h3 className='sectionTitle'>My Interests</h3>
             <div className='tagList'>
                 {profile.interests.map((interest) => (
-                    <span className="profileTag" key ={interest}>{interest}</span>
+                    <span className="appTag" key ={interest}>{interest}</span>
                 ))}
             </div>
         </div>
-        <div className="profileSection">
-            <h3>My Preferences</h3>
-            <div className='preferencesSection'>
-                <h4>Relationship Types</h4>
-                <div className='tagList'>
-                {relationships.length === 0 ? <p>None Selected</p>: 
-                    relationships.map((relationship) => (
-                        <span className="profileTag" key ={relationship}>{relationship}</span>
-                    ))
-                }
+        <div className="sectionCard">
+            <h3 className='sectionTitle'>My Preferences</h3>
+            <div className='twoCols'>
+                <div>
+                <h4 className="sectionSubtitle">Relationship Types</h4>
+                <div className="tagList">
+                    {relationships.length === 0 ? <p className="emptyText">None selected</p> :
+                        relationships.map((relationship) => (
+                            <span className="appTag" key={relationship}>{relationship}</span>
+                        ))
+                    }
+                </div>
+                </div>
+                <div>
+                    <h4 className="sectionSubtitle">Languages</h4>
+                    <div className="tagList">
+                        {languages.length === 0 ? <p className="emptyText">None selected</p> :
+                            languages.map((language) => (
+                                <span className="appTag" key={language}>{language}</span>
+                            ))
+                        }
+                    </div>
                 </div>
             </div>
-            <div className='preferencesSection'>
-                <h4>Languages</h4>
-                <div className='tagList'>
-                {languages.length === 0 ? <p>None Selected</p>: 
-                    languages.map((language) => (
-                        <span className="profileTag" key ={language}>{language}</span>
-                    ))
-                }
-                </div>
-            </div>
-        </div>
         </div>
     </div>)}</>);
 }
