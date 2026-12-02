@@ -48,7 +48,7 @@ function App() {
         <div className='selectedContent'>
           {tab === 'explore' && <Explore userid={userid} />}
           {tab === 'match' && <Match userid={userid} />}  
-          {tab === 'events' && <Events />}
+          {tab === 'events' && <Events userid={userid} />}
           {tab === 'messages' && <Messages />}
           {tab === 'profile' && <Profile userid={userid}/>}
         </div>

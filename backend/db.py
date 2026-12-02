@@ -176,6 +176,29 @@ CREATE TABLE IF NOT EXISTS swipes (
 )
 """)
 
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS events (
+    eventid INTEGER PRIMARY KEY,
+    organizer INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    description TEXT NOT NULL,
+    location TEXT NOT NULL,
+    date TEXT NOT NULL,
+    time TEXT NOT NULL,
+    FOREIGN KEY (organizer) REFERENCES users(userid)
+)
+""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS attendees (
+    eventid INTEGER NOT NULL,
+    userid INTEGER NOT NULL,
+    PRIMARY KEY (eventid, userid),
+    FOREIGN KEY (eventid) REFERENCES events(eventid),
+    FOREIGN KEY (userid) REFERENCES users(userid)
+)
+""")
+
 days = [
         "Monday", "Tuesday", "Wednesday","Thursday",
         "Friday", "Saturday", "Sunday"
