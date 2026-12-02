@@ -98,30 +98,34 @@ function Explore({ userid }) {
 
         const candidate = candidates[index];
 
-        return (
-            <div className="matchScreen">
-                <div className="card">
-                    <div className="profilePicture">👤</div>
-                    <h2>{candidate.name}, {candidate.age}</h2>
-                    <div className="profileSection">
-                        <h3>Bio</h3>
-                        <p className="bioText">{candidate.bio ? candidate.bio : "No bio set"}</p>
+        return (<>
+            <div className="profileLayout">
+                <div className='sectionCard profileHeader'>
+                    <div className="avatar">👤</div>
+                    <div className='profileHeaderText'>
+                        <h2 className='pageTitle'>{candidate.name}, {candidate.age}</h2>
                     </div>
-                    <div className="profileSection">
-                        <h3>Interests</h3>
-                        <div className="tagList">
-                            {candidate.interests.map((interest) => (
-                                <span className="profileTag" key={interest}>{interest}</span>
-                            ))}
-                        </div>
+                </div>
+                <div className="sectionCard">
+                    <h3 className='sectionTitle'>My Bio</h3>
+                    <p className='bioText'>{candidate.bio ? candidate.bio: "No bio set"}</p>
+                </div> 
+                <div className="sectionCard">
+                    <h3 className='sectionTitle'>Interests</h3>
+                    <div className='tagList'>
+                        {candidate.interests.map((interest) => (
+                            <span className="appTag" key ={interest}>{interest}</span>
+                        ))}
                     </div>
+                </div>
+                <div className='sectionCard'>
                     <div className="matchButtons">
                         <button className="passButton" onClick={() => swipe(false)}>✕ Pass</button>
                         <button className="likeButton" onClick={() => swipe(true)}>♥ Like</button>
                     </div>
                 </div>
             </div>
-        );
+        </>);
     }
 
     return (
