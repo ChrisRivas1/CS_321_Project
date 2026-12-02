@@ -43,43 +43,53 @@ function SignIn({ onSave }){
     }
 
     return(
-    <div className="signIn"> 
+    <div className="signIn">
         <div className='appHeader'>
             <h1>✨ App Name</h1>
         </div>
     {createProfile === false && (
-        <div className="signInScreen">
-            <h2>Sign In</h2>
-            <form onSubmit={(e) => {e.preventDefault(); signIn();}}>
-                <div className="signInInputs">
-                <input type="text"
-                    placeholder="USERNAME/EMAIL"
-                    value={user}
-                    onChange={(e) =>{setUser(e.target.value)}}
-                    autoComplete="username"
-                    required
-                />
-                <input type="password"
+    <div className="centeredPage">
+        <div className="cardNarrow">
+            <h2 className="pageTitle">Sign In</h2>
+            <p className="pageSubtitle">Sign in to find match with others!</p>
+            <form className="formStack" onSubmit={(e) => {e.preventDefault(); signIn();}}>
+                <label className="field">Username or Email
+                    <input className="textInput"
+                        type="text"
+                        placeholder="USERNAME/EMAIL@EXAMPLE.COM"
+                        value={user}
+                        onChange={(e) =>{setUser(e.target.value)}}
+                        autoComplete="username"
+                        required
+                    />
+                </label>
+                <label className="field">Password
+                <input className="textInput"
+                    type="password"
                     placeholder="PASSWORD"
                     value={password}
                     onChange={(e) =>{setPassword(e.target.value)}}
                     autoComplete="current-password"
                     required
                 />
-                <button className="createProfileButton"
-                    type="button"
-                    onClick={() => setCreateProfile(true)}
-                >CREATE PROFILE</button>
-                <button className="signInButton"
+                </label>
+                <button className="appButton btnPrimary"
                     type="submit"
                     disabled={loading}
                 >
                     {loading ? "SIGNING IN..." : "SIGN IN"}
                 </button>
-                </div>
             </form>
+            <p className="helperText centerText">
+                    Don't have an account?{" "}
+                    <button className="appButton btnLink"
+                        type="button"
+                        onClick={() => setCreateProfile(true)}
+                    >Create profile
+                    </button>
+            </p>
         </div>
-    )}
+    </div>)}
     {createProfile === true && (<CreateProfile onSave={onSave}/>)}
     </div>);
 }

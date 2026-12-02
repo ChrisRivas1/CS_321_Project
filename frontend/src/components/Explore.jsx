@@ -66,7 +66,6 @@ function Explore({ userid }) {
         );
     }
 
-<<<<<<< HEAD
     /* Pop up screen on match*/
     function matchModal() {
         return (
@@ -78,52 +77,6 @@ function Explore({ userid }) {
                     <button className="editProfileButton" onClick={() => setMatchedUser(null)}>
                         Keep Swiping
                     </button>
-=======
-    if (loading) {
-        return (<p>loading candidates</p>);
-    }
-
-    if (matchedUser) {
-        return messageScreen(
-            "It's a match!",
-            `You and ${matchedUser.name} liked each other.`,
-            "Keep Swiping",
-            () => setMatchedUser(null)
-        );
-    }
-
-    if (index >= candidates.length) {
-        return messageScreen(
-            "No more users",
-            "Check back later for more people to explore.",
-            "Refresh",
-            loadCandidates
-        );
-    }
-
-    const candidate = candidates[index];
-
-    return (
-        <div className="matchScreen">
-            <div className="card">
-                <div className="profilePicture">👤</div>
-                <h2>{candidate.name}, {candidate.age}</h2>
-                <div className="profileSection">
-                    <h3>Bio</h3>
-                    <p className="bioText">{candidate.bio ? candidate.bio : "No bio set"}</p>
-                </div>
-                <div className="profileSection">
-                    <h3>Interests</h3>
-                    <div className="tagList">
-                        {candidate.interests.map((interest) => (
-                            <span className="profileTag" key={interest}>{interest}</span>
-                        ))}
-                    </div>
-                </div>
-                <div className="matchButtons">
-                    <button className="passButton" onClick={() => swipe(false)}>✕ Pass</button>
-                    <button className="likeButton" onClick={() => swipe(true)}>♥ Match</button>
->>>>>>> d446de77ae63718af088c71a935889f863706ff8
                 </div>
             </div>
         );

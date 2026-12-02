@@ -17,78 +17,15 @@
   }
 }
 
-.profileCreationScreen {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.profileCreationScreen h2{
-  font-size: 50px;
-}
-
-.profileCreationInputs{
-  display: grid;
-  grid-template-columns: 200px 75px;
-  gap: 25px 20px;
-  align-items: center;
-}
-
-.profileCreationInputs input{
-  grid-column: 1;
-  width: 200px;
-  padding: 15px;
-  box-sizing: border-box;
-}
-
-.profileCreationInputs button{
-  grid-column: 2;
-  grid-row: 5;
-  width: 75px;
-  padding: 15px;
-  box-sizing: border-box;
-  cursor: pointer;
-}
-
-.interestsScreen{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 40px;
-}
-
-.interestsScreen  h2{
-  font-size: 50px;
-}
-
 .interestsGrid{
   display: grid;
-  grid-template-columns: repeat(3, 120px);
-  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 20px;
 }
 
-.interest.selected {
-  background-color: #3d446a;
-  color: white;
-}
-
-.interest.selected:hover {
-  background-color: #4b5381;
-}
-
-
-.interestsNav {
-  display: flex;
-  flex-direction: row;
-  gap: 30px;
-}
-
-.interestsNav button{
-  padding: 15px;
-  cursor: pointer;
+.interestsGrid .appTag{
+  width: 100%;
 }
 
 .profilePage{
@@ -221,123 +158,39 @@ button.profileTag.selected:hover{
   color: white;
 }
 
-.signInScreen{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 30px;
-  box-sizing: border-box;
-}
-
-.signInScreen h2{
-  font-size: 50px;
-  margin-bottom: 40px;
-}
-
-.signInInputs{
-  display: grid;
-  grid-template-columns: 200px 75px;
-  gap: 25px 20px;
-  align-items: center;
-}
-
-.signInInputs input{
-  grid-column: 1;
-  width: 200px;
-  padding: 15px;
-  box-sizing: border-box;
-  max-width: 100%;
-  border: none;
-  border-radius: 5px;
-  background-color: #252b44;
-  font-size: 18px;
-  font-family: inherit;
-  resize: none;
-}
-
-.signInButton{
-  grid-column: 2;
-  grid-row: 2;
-  width: 120px;
-  box-sizing: border-box;
-  font-size: 18px;
-  padding: 15px 25px;
-  border: none;
-  border-radius: 5px;
-  background: #252b44;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s;
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
-}
-
-.signInButton:hover{
-  background-color: #303655;
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
-}
-
-.createProfile button{
-  width: 120px;
-  box-sizing: border-box;
-  font-size: 18px;
-  padding: 15px 25px;
-  border: none;
-  border-radius: 5px;
-  background: #252b44;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s;
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
-}
-
-.createProfile button:hover{
-  background-color: #303655;
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
-}
-
-
-.saveProfileButton:disabled, .saveProfileButton:disabled:hover{
-  background-color: #151826;
-  color: #5c6178;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-.signInInputs .createProfileButton{
-  grid-column: 1;
-  grid-row: 3;
-  background: none;
-  border: none;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
 .appHeader{
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 100px;
-  border: none;
+  padding: 28px 40px;
   background: #1a1e2f;
   flex-shrink: 0;
+}
+
+.appHeader h1{
+  margin: 0;
+  font-size: 40px;
+  font-weight: 800;
 }
 
 .appBody{
   display: flex;
   flex: 1;
   min-height: 0;
-  width: 100%;
+  gap: 20px;
+  padding: 0 20px 20px;
+  box-sizing: border-box;
 }
 
 .appBody .tabs{
   display: flex;
   flex-direction: column;
-  width: 250px;
+  width: 200px;
   flex-shrink: 0;
-  background: #1a1e2f;
-  border: none;
+  background: #1e2236;
+  border-radius: 25px;
+  padding: 12px;
+  gap: 10px;
 }
 
 .tabIcon{
@@ -345,45 +198,49 @@ button.profileTag.selected:hover{
 }
 
 .tabLabel{
-  font-size: 18px;
+  font-size: 16px;
+  font-weight: 600;
+  color:inherit;
 }
 
 .appBody .tabs button{
   flex: 1;
-  width: 100%;
   padding: 15px;
-  border: none;
+  border: 2px solid transparent;
   cursor: pointer;
-  font-size: 40px;
-  background: #1a1e2f;
-  border-radius: 25px;
-  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s;
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+  font-family: inherit;
+  color: #a3a9c9;
+  background: transparent;
+  border-radius: 15px;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, filter 0.2s;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 15px;
+  gap: 10px;
+  padding: 12px;
 }
 
 .appBody .tabs button:hover{
-  background-color: #202438;
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  background: #252b44;
+  border-color: #343b5c;
+  color: white;
 }
 
 .appBody .tabs button.active{
-  background: #252a41;
+  background: linear-gradient(135deg, #7b2ff7, #5a6bff);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 8px 20px rgba(123, 47, 247, 0.35);
 }
 
 .appBody .tabs button.active:hover{
-  background-color: #2d3450;
+  filter:brightness(1.1);
 }
 
 .appBody .selectedContent{
   flex: 1;
   padding: 30px;
-  overflow: visible;
   min-width: 0;
   background: #1e2236;
   border-radius: 25px;
@@ -410,14 +267,19 @@ body{
 
 .availabilityGrid{
   display: grid;
-  grid-template-columns: 120px repeat(4, 120px);
-  gap: 20px;
+  grid-template-columns: 110px repeat(4, 1fr);
+  gap: 10px;
   align-items: center;
+}
+
+.availabilityGrid .appTag{
+  width: 100%;
 }
 
 .gridLabel{
   text-align: left;
-  font-weight: bold;
+  font-weight: 500;
+  color: #c5cae6;
 }
 
 .editAvailabilityGrid{
@@ -610,6 +472,195 @@ body{
 .modal .profilePicture{
   font-size: 70px;
   margin: 0;
-  padding: 0;
+  padding-bottom: 15px;
   text-align: center;
+}
+
+/*reusable components*/
+
+/*layout*/
+.centeredPage{
+  flex: 1;
+  display: flex;
+  overflow-y: auto;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.cardNarrow, .cardWide{
+  width: 100%;
+  margin: auto;
+  padding: 55px 52px;
+  box-sizing: border-box;
+  background: #1e2236;
+  border-radius: 25px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  text-align: left;
+}
+
+.cardNarrow{
+  max-width: 570px;
+}
+
+.cardWide{
+  max-width: 920px;
+}
+
+.formStack{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.centerText{
+  text-align: center;
+}
+
+/*text*/
+.pageTitle{
+  font-size: 36px;
+  margin: 0 0 8px;
+}
+
+.pageSubtitle{
+  margin: 0 0 30px;
+  color: #a3a9c9;
+}
+
+.helperText{
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: #a3a9c9;
+  padding-bottom: 10px;
+}
+
+/*inputs*/
+.field{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c5cae6;
+}
+
+.textInput{
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-family: inherit;
+  color: white;
+  background: #252b44;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+  color-scheme: dark;
+}
+
+.textInput::placeholder{
+  color: #6f7697;
+}
+
+.textInput:focus{
+  border-color: #7b6cff;
+  background: #2a3150;
+}
+
+/*buttons*/
+.appButton{
+  padding: 14px 26px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btnFull{
+  width: 100%;
+}
+
+.btnPrimary{
+  color: white;
+  background: linear-gradient(135deg, #7b2ff7, #5a6bff);
+  box-shadow: 0 8px 20px rgba(123, 47, 247, 0.35);
+}
+
+.btnPrimary:hover{
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 12px 26px rgba(123, 47, 247, 0.45);
+}
+
+.btnSecondary{
+  color: #c5cae6;
+  background: transparent;
+  border: 2px solid #343b5c;
+}
+
+.btnSecondary:hover{
+  border-color: #7b6cff;
+  color: white;
+}
+
+.btnLink{
+  padding: 0;
+  background: none;
+  font-size: inherit;
+  color: #9d8cff;
+}
+
+.btnLink:hover{
+  text-decoration: underline;
+}
+
+.appButton:disabled, .appButton:disabled:hover{
+  background: #2a2f48;
+  color: #6f7697;
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+  filter: none;
+  cursor: not-allowed;
+}
+
+/*tags*/
+.appTag{
+  display: inline-block;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-family: inherit;
+  color: #c5cae6;
+  background: #252b44;
+  border: 2px solid #2a3150;
+  border-radius: 999px;
+}
+
+button.appTag{
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+button.appTag:hover{
+  border-color: #7b6cff;
+  color: white;
+}
+
+.appTag.selected{
+  color: white;
+  background: linear-gradient(135deg, #7b2ff7, #5a6bff);
+  border-color: transparent;
+}
+
+
+/*other stuff*/
+.buttonRow{
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
 }

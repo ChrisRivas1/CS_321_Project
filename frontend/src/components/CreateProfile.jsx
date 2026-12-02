@@ -1,5 +1,6 @@
 
 import { useState, Fragment } from "react";
+import { Break } from "three/tsl";
 
 function CreateProfile({ onSave }){
     /*part 1 is creation screen
@@ -121,27 +122,36 @@ function CreateProfile({ onSave }){
     }
 
     return(
-    <div className="createProfile">
+    <div className="centeredPage">
+    <div className={part === 1 ? "cardNarrow" : "cardWide"}>
     {part == 1 && (
-        <div className="profileCreationScreen">
-            <h2>Create Profile</h2>
-            <form onSubmit={(e) => {e.preventDefault(); setPart(2);}}>
-                <div className="signInInputs">
-                <input type="text"
+        <>
+            <h2 className="pageTitle">Create Profile</h2>
+            <p className="pageSubtitle">Enter your details</p>
+            <form className="formStack" onSubmit={(e) => {e.preventDefault(); setPart(2);}}>
+                <label className="field">Username
+                <input className="textInput"
+                    type="text"
                     placeholder="USERNAME"
                     value={username}
                     onChange={(e) =>{setUsername(e.target.value)}}
                     autoComplete="username"
                     required
                 />
-                <input type="email"
-                    placeholder="EMAIL"
+                </label>
+                <label className="field">Email
+                <input className="textInput"
+                    type="email"
+                    placeholder="EXAMPLE@EMAIL.COM"
                     value={email}
                     onChange={(e) =>{setEmail(e.target.value)}}
                     autoComplete="email"
                     required
                 />
-                <input type="password"
+                </label>
+                <label className="field">Password
+                <input className="textInput"
+                    type="password"
                     placeholder="PASSWORD (MINIMUM 8 CHARACTERS)"
                     value={password}
                     onChange={(e) =>{setPassword(e.target.value)}}
@@ -149,27 +159,35 @@ function CreateProfile({ onSave }){
                     minLength={8}
                     required
                 />
-                <input type="text"
-                    placeholder="NAME"
+                </label>
+                <label className="field">Name
+                <input className="textInput"
+                    type="text"
+                    placeholder="YOUR NAME"
                     value={name}
                     onChange={(e) =>{setName(e.target.value)}}
                     required
                 />
-                <input type="number"
-                    placeholder="AGE"
+                </label>
+                <label className="field">Age
+                <input className="textInput"
+                    type="number"
+                    placeholder="YOUR AGE"
                     min={18}
+                    max={120}
                     value={age}
                     onChange={(e) =>{setAge(e.target.value)}}
                     required
                 />
-                <button type="submit">NEXT</button>
-                </div>
+                </label>
+                <button className="appButton btnPrimary" type="submit">NEXT</button>
             </form>
-        </div>
+        </>
     )}
     {part == 2 && (
-        <div className="interestsScreen">
-            <h2>Select Your Availability</h2>
+        <>
+            <h2 className="pageTitle">Select Your Availability</h2>
+            <p className="pageSubtitle">Pick the times you are usually free</p>
             <div className="availabilityGrid">
                 {days.map((day) => (
                     <Fragment key={day}>
@@ -178,7 +196,7 @@ function CreateProfile({ onSave }){
                         <button type="button"
                             key={period}
                             className={
-                                selectedSlots.includes(`${day} ${period}`) ? "interest selected" : "interest"
+                                selectedSlots.includes(`${day} ${period}`) ? "appTag selected" : "appTag"
                             }
                             onClick={() => toggleSlot(day, period)}
                             >{period}
@@ -187,36 +205,36 @@ function CreateProfile({ onSave }){
                     </Fragment>
                 ))}
             </div>
-            <div className="interestsNav">
-                <button type="button" onClick={() => setPart(1)}>BACK</button>
-                <button type="button" onClick={() => setPart(3)}>NEXT</button>
+            <p className="helperText">{selectedSlots.length} Time Slots Selected</p>
+            <div className="buttonRow">
+                <button className="appButton btnSecondary" type="button" onClick={() => setPart(1)}>BACK</button>
+                <button className="appButton btnPrimary" type="button" onClick={() => setPart(3)}>NEXT</button>
             </div>
-        </div>
+        </>
     )}
     {part == 3 && (
-        <div className="interestsScreen">
-            <h2>Select Your Interests</h2>
-            <div className="signInInputs">
-                <input type="text"
+        <>
+            <h2 className="pageTitle">Select Your Interests</h2>
+            <p className="pageSubtitle">Pick at least one of your interests</p>
+                <input className="textInput" type="text"
                     placeholder="Search Interests 🔍"
                 />
-            </div>
             <div className="interestsGrid">
                 {interests.map((interest) => (
                     <button type="button"
                         key={interest}
                         className={
-                            selectedInterests.includes(interest) ? "interest selected" : "interest"
+                            selectedInterests.includes(interest) ? "appTag selected" : "appTag"
                         }
                         onClick={() => toggleInterests(interest)}
                         >{interest}
                     </button>
                 ))}
             </div>
-            <div className="interestsNav">
-                <button type="button" onClick={() => setPart(2)}>BACK</button>
-                <button 
-                    className="saveProfileButton"
+            <p className="helperText">{selectedInterests.length} Interest(s) Selected</p>
+            <div className="buttonRow">
+                <button className="appButton btnSecondary" type="button" onClick={() => setPart(2)}>BACK</button>
+                <button className="appButton btnPrimary"
                     type="button"
                     onClick={saveProfile}
                     disabled={selectedInterests.length === 0 || saving}
@@ -224,8 +242,9 @@ function CreateProfile({ onSave }){
                     {saving ? "SAVING..." : "SAVE"}
                 </button>
             </div>
-        </div>
+        </>
     )}
+    </div>
     </div>)
 }
 
