@@ -84,97 +84,101 @@ function EditProfile({ userid, currentBio, currentInterests, currentRelationship
         }
     }
     
-    return(<div className="editProfilePage">
-        <div className="card">
-        <div className="profileEditButtons">
-            <button className="editProfileButton" onClick={onCancel}>Cancel</button>
-            <button className="editProfileButton" 
-                onClick={save}
-                disabled={selectedInterests.length === 0}
-            >Save</button>
+    return(
+    <div className="profileLayout">
+        <div className='sectionCard profileHeader'>
+            <div className='profileHeaderText'>
+                <h2 className='pageTitle'>Edit Profile</h2>
+                <p className='username'>Make changes to your profile</p>
+            </div>
+            <div className='headerButtons'>
+                <button className="appButton btnSecondary" onClick={onCancel}>Cancel</button>
+                <button className="appButton btnPrimary" onClick={save}
+                    disabled={selectedInterests.length === 0}
+                >Save</button>
+            </div>
         </div>
-        <h2>Edit Profile</h2>
-        <div className="profileSection">
-            <h3>My Bio</h3>
+        <div className="sectionCard">
+            <h3 className='sectionTitle'>My Bio</h3>
             <textarea className="bioInput"
-                placeholder="edit bio place holder"
+                placeholder="Tell us about yourself..."
                 value={bio}
                 maxLength={300}
                 onChange={(e) => setBio(e.target.value)}
             />
             <span className="bioLength">{bio.length}/300</span>
         </div>
-        <div className="profileSection">
-            <h3>My Availability</h3>
-            <div className="editAvailabilityGrid">
+        <div className="sectionCard">
+            <h3 className='sectionTitle'>My Availability</h3>
+            <div className="availabilityGrid">
                 {days.map((day) => (
                     <Fragment key={day}>
-                        <h4>{day}</h4>
-                        {periods.map((period) => (
-                            <button type="button"
-                                key={period}
-                                className={
-                                    selectedSlots.includes(`${day} ${period}`) ? "profileTag selected" : "profileTag"
-                                }
-                                onClick={() => toggle(selectedSlots, setSelectedSlots, `${day} ${period}`)}
+                    <div className="gridLabel">{day}</div>
+                    {periods.map((period) => (
+                        <button type="button"
+                            key={period}
+                            className={
+                                selectedSlots.includes(`${day} ${period}`) ? "appTag selected" : "appTag"
+                            }
+                            onClick={() => toggle(selectedSlots, setSelectedSlots, `${day} ${period}`)}
                             >{period}
-                            </button>
-                        ))}
+                        </button>
+                    ))}
                     </Fragment>
                 ))}
             </div>
         </div>
-        <div className="profileSection">
-            <h3>My Interests</h3>
-            <div className="preferencesSection">
-                {selectedInterests.length === 0 && <p>Select at least one interest</p>}
-                <div className="tagList">
-                    {interests.map((interest) => (
-                        <button type="button"
-                            key={interest}
-                            className={
-                                selectedInterests.includes(interest) ? "profileTag selected" : "profileTag"
-                            }
-                            onClick={() => toggle(selectedInterests, setSelectedInterests, interest)}
+        <div className="sectionCard">
+            <h3 className='sectionTitle'>My Interests</h3>
+            {selectedInterests.length === 0 && <p>Select at least one interest</p>}
+            <div className="interestsGrid">
+                {interests.map((interest) => (
+                    <button type="button"
+                        key={interest}
+                        className={
+                            selectedInterests.includes(interest) ? "appTag selected" : "appTag"
+                        }
+                        onClick={() => toggle(selectedInterests, setSelectedInterests, interest)}
                         >{interest}
-                        </button>
-                    ))}
-                </div>
+                    </button>
+                ))}
             </div>
         </div>
-        <div className="profileSection">
-            <h3>My Preferences</h3>
-            <div className="preferencesSection">
-                <h4>Relationship Types</h4>
+
+        <div className="sectionCard">
+            <h3 className='sectionTitle'>My Preferences</h3>
+            <div className='twoCols'>
+                <div>
+                <h4 className="sectionSubtitle">Relationship Types</h4>
                 <div className="tagList">
                     {relationships.map((relationship) => (
                         <button type="button"
                             key={relationship}
                             className={
-                                selectedRelationships.includes(relationship) ? "profileTag selected" : "profileTag"
+                                selectedRelationships.includes(relationship) ? "appTag selected" : "appTag"
                             }
                             onClick={() => toggle(selectedRelationships, setSelectedRelationships, relationship)}
                         >{relationship}
                         </button>
                     ))}
                 </div>
-            </div>
-            <div className="preferencesSection">
-                <h4>Languages</h4>
-                <div className="tagList">
-                    {languages.map((language) => (
+                </div>
+                <div>
+                    <h4 className="sectionSubtitle">Languages</h4>
+                    <div className="tagList">
+                        {languages.map((language) => (
                         <button type="button"
                             key={language}
                             className={
-                                selectedLanguages.includes(language) ? "profileTag selected" : "profileTag"
+                                selectedLanguages.includes(language) ? "appTag selected" : "appTag"
                             }
                             onClick={() => toggle(selectedLanguages, setSelectedLanguages, language)}
                         >{language}
                         </button>
                     ))}
+                    </div>
                 </div>
             </div>
-        </div>
         </div>
     </div>);
 }
