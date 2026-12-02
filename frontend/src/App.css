@@ -70,19 +70,15 @@
   gap: 20px;
 }
 
-.interest {
-  padding: 15px;
-  border: 2px solid black;
-  border-radius: 5px;
-  background-color: white;
-  color: black;
-  cursor: pointer;
-}
-
 .interest.selected {
-  background-color: black;
+  background-color: #3d446a;
   color: white;
 }
+
+.interest.selected:hover {
+  background-color: #4b5381;
+}
+
 
 .interestsNav {
   display: flex;
@@ -212,11 +208,26 @@ button.profileTag.selected:hover{
   padding-bottom: 20px;
 }
 
+.signIn{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  background: #1a1e2f;
+  overflow: hidden;
+}
+
+.signIn * {
+  color: white;
+}
+
 .signInScreen{
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: 30px;
+  box-sizing: border-box;
 }
 
 .signInScreen h2{
@@ -236,17 +247,64 @@ button.profileTag.selected:hover{
   width: 200px;
   padding: 15px;
   box-sizing: border-box;
+  max-width: 100%;
+  border: none;
+  border-radius: 5px;
+  background-color: #252b44;
+  font-size: 18px;
+  font-family: inherit;
+  resize: none;
 }
 
-.signInInputs .signInButton{
+.signInButton{
   grid-column: 2;
   grid-row: 2;
-  width: 75px;
-  padding: 15px;
+  width: 120px;
   box-sizing: border-box;
+  font-size: 18px;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 5px;
+  background: #252b44;
   cursor: pointer;
-  width: 85px;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
 }
+
+.signInButton:hover{
+  background-color: #303655;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.createProfile button{
+  width: 120px;
+  box-sizing: border-box;
+  font-size: 18px;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 5px;
+  background: #252b44;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.createProfile button:hover{
+  background-color: #303655;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+
+.saveProfileButton:disabled, .saveProfileButton:disabled:hover{
+  background-color: #151826;
+  color: #5c6178;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
 .signInInputs .createProfileButton{
   grid-column: 1;
   grid-row: 3;
@@ -377,22 +435,22 @@ body{
   box-shadow: none;
 }
 
-.selectedContent::-webkit-scrollbar{
+::-webkit-scrollbar{
   width: 18px;
 }
 
-.selectedContent::-webkit-scrollbar-track{
+::-webkit-scrollbar-track{
   background: transparent;
-  margin: 20px 0;
+  margin: 10px 0;
 }
 
-.selectedContent::-webkit-scrollbar-thumb{
+::-webkit-scrollbar-thumb{
   background-color: #2d3450;
   border-radius: 10px;
   border: 3px solid #1e2236;
 }
 
-.selectedContent::-webkit-scrollbar-thumb:hover{
+::-webkit-scrollbar-thumb:hover{
   background-color: #3a4263;
 }
 
@@ -406,11 +464,13 @@ body{
 .bioText{
   text-align: left;
   white-space: pre-wrap;
+  max-width: 600px;
+  overflow-wrap: anywhere;
   margin: 0;
 }
 
 .bioInput{
-  width: 500px;
+  width: 600px;
   max-width: 100%;
   height: 150px;
   padding: 15px;
@@ -420,7 +480,7 @@ body{
   background-color: #181b2b;
   font-size: 18px;
   font-family: inherit;
-  resize: vertical;
+  resize: none;
 }
 
 .bioInput:focus{
@@ -430,6 +490,20 @@ body{
 .bioCount{
   font-size: 14px;
   opacity: 0.6;
+}
+
+.bioInput::-webkit-scrollbar{
+  width: 12px;
+}
+
+.bioInput::-webkit-scrollbar-track{
+  margin: 1px 0;
+}
+
+.bioInput::-webkit-scrollbar-thumb{
+  background-color: #2d3450;
+  border-radius: 8px;
+  border: 3px solid #181b2b;
 }
 
 /* Match.jsx */
