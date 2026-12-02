@@ -126,7 +126,7 @@ function CreateProfile({ onSave }){
         <div className="profileCreationScreen">
             <h2>Create Profile</h2>
             <form onSubmit={(e) => {e.preventDefault(); setPart(2);}}>
-                <div className="profileCreationInputs">
+                <div className="signInInputs">
                 <input type="text"
                     placeholder="USERNAME"
                     value={username}
@@ -196,9 +196,11 @@ function CreateProfile({ onSave }){
     {part == 3 && (
         <div className="interestsScreen">
             <h2>Select Your Interests</h2>
-            <input type="text"
-                placeholder="Search Interests"
-            />
+            <div className="signInInputs">
+                <input type="text"
+                    placeholder="Search Interests 🔍"
+                />
+            </div>
             <div className="interestsGrid">
                 {interests.map((interest) => (
                     <button type="button"
@@ -213,7 +215,9 @@ function CreateProfile({ onSave }){
             </div>
             <div className="interestsNav">
                 <button type="button" onClick={() => setPart(2)}>BACK</button>
-                <button type="button"
+                <button 
+                    className="saveProfileButton"
+                    type="button"
                     onClick={saveProfile}
                     disabled={selectedInterests.length === 0 || saving}
                 >

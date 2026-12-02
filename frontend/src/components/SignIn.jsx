@@ -43,7 +43,11 @@ function SignIn({ onSave }){
     }
 
     return(
-    <div className="signIn"> {createProfile === false && (
+    <div className="signIn"> 
+        <div className='appHeader'>
+            <h1>✨ App Name</h1>
+        </div>
+    {createProfile === false && (
         <div className="signInScreen">
             <h2>Sign In</h2>
             <form onSubmit={(e) => {e.preventDefault(); signIn();}}>

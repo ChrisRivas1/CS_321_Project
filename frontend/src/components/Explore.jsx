@@ -109,7 +109,7 @@ function Explore({ userid }) {
                 </div>
                 <div className="matchButtons">
                     <button className="passButton" onClick={() => swipe(false)}>✕ Pass</button>
-                    <button className="likeButton" onClick={() => swipe(true)}>♥ Like</button>
+                    <button className="likeButton" onClick={() => swipe(true)}>♥ Match</button>
                 </div>
             </div>
         </div>
