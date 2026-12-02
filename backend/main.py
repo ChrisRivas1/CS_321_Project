@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import List, Optional
 from users import *
+from events import *
 from ai_assistant import router as ai_assistant_router
 
 app = FastAPI()
@@ -180,6 +181,88 @@ def post_swipe(userid: int, swipe: Swipe):
 @app.get("/users/{userid}/matches")
 def read_matches(userid: int):
     return {"matches": get_matches(userid)}
+
+
+''' Events Routing '''
+
+
+@app.get("/events")
+def read_events(search: str = ""):
+    return {"events": get_events(search)}
+
+
+class CreateEvent(BaseModel):
+    organizer: int
+    name: str
+    description: str
+    location: str
+    date: str
+    time: str
+
+
+@app.post("/events")
+def add_event(event: CreateEvent):
+    try:
+        eventid = create_event(
+            event.organizer,
+            event.name,
+            event.description,
+            event.location,
+            event.date,
+            event.time
+        )
+        return {"eventid": eventid}
+
+    except sqlite3.IntegrityError:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid organizer"
+        )
+
+@app.get("/events/{eventid}")
+def read_event(eventid: int):
+    event = get_event(eventid)
+
+    if event is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Event not found"
+        )
+
+    return event
+
+
+class EventAttendee(BaseModel):
+    userid: int
+
+
+@app.post("/events/{eventid}/join")
+def add_attendee(eventid: int, attendee: EventAttendee):
+    try:
+        join_event(eventid, attendee.userid)
+        return {"message": "Event joined successfully"}
+
+    except sqlite3.IntegrityError:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid event or user"
+        )
+
+@app.delete("/events/{eventid}/leave")
+def remove_attendee(eventid: int, userid: int):
+    leave_event(eventid, userid)
+    return {"message": "Event left successfully"}
+
+
+@app.get("/events/{eventid}/attendees")
+def read_attendees(eventid: int):
+    if get_event(eventid) is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Event not found"
+        )
+
+    return {"attendees": get_attendees(eventid)}
 
 
 @app.get("/")
