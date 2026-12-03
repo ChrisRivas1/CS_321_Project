@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from typing import List, Optional
 from users import *
 from events import *
+from messages import *
 from ai_assistant import router as ai_assistant_router
 
 app = FastAPI()
@@ -263,6 +264,33 @@ def read_attendees(eventid: int):
         )
 
     return {"attendees": get_attendees(eventid)}
+
+
+''' Messages Routing '''
+
+
+@app.get("/users/{userid}/message-contacts")
+def read_message_contacts(userid: int):
+    return {"contacts": get_message_contacts(userid)}
+
+
+@app.get("/users/{userid}/messages/{otherid}")
+def read_conversation(userid: int, otherid: int):
+    return {"messages": get_conversation(userid, otherid)}
+
+
+class SendMessage(BaseModel):
+    body: str
+
+
+@app.post("/users/{userid}/messages/{otherid}")
+def post_message(userid: int, otherid: int, message: SendMessage):
+    try:
+        return send_message(userid, otherid, message.body)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error))
+    except sqlite3.IntegrityError:
+        raise HTTPException(status_code=400, detail="Invalid recipient")
 
 
 @app.get("/")

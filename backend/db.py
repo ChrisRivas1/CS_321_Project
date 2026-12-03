@@ -199,6 +199,20 @@ CREATE TABLE IF NOT EXISTS attendees (
 )
 """)
 
+### Messages
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS messages (
+    messageid INTEGER PRIMARY KEY,
+    senderid INTEGER NOT NULL,
+    recipientid INTEGER NOT NULL,
+    body TEXT NOT NULL,
+    senttime TEXT NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (senderid) REFERENCES users(userid),
+    FOREIGN KEY (recipientid) REFERENCES users(userid)
+)
+""")
+
 days = [
         "Monday", "Tuesday", "Wednesday","Thursday",
         "Friday", "Saturday", "Sunday"

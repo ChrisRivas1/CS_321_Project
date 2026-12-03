@@ -194,12 +194,6 @@ function Explore({ userid, onMessage }) {
                             ♥ Match
                         </button>
 
-                        <button
-                            className="appButton btnPrimary"
-                            onClick={() => onMessage(candidate)}
-                        >
-                            💬 Message
-                        </button>
 
                     </div>
                 </div>

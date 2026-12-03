@@ -75,7 +75,7 @@ function App() {
                     )}
 
                     {tab === 'match' && (
-                        <Match userid={userid} />
+                        <Match userid={userid} onMessage={openConversation} />
                     )}
 
                     {tab === 'events' && (

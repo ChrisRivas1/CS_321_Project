@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-function Match({ userid }) {
+function Match({ userid, onMessage }) {
     const [matches, setMatches] = useState([]);
 
     async function loadMatches() {
@@ -37,8 +37,18 @@ function Match({ userid }) {
             <div className="matchesList">
                 {matches.map((match) => (
                     <div className="sectionCard" key={match.userid}>
-                        <div className="avatar">👤</div>
-                        <h3 className='pageSubtitle'>{match.name}, {match.age}</h3>
+                        <div className="profileHeader">
+                            <div className="avatar">👤</div>
+                            <div className="profileHeaderText">
+                                <h3 className="pageSubtitle">{match.name}, {match.age}</h3>
+                            </div>
+                            <button
+                                className="appButton btnPrimary"
+                                onClick={() => onMessage(match)}
+                            >
+                                💬 Message
+                            </button>
+                        </div>
                         <div className="tagList">
                             {match.interests.map((interest) => (
                                 <span className="appTag" key={interest}>{interest}</span>
