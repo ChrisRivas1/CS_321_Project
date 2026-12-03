@@ -42,7 +42,7 @@ function App() {
         <div className="app">
 
             <div className="appHeader">
-                <h1>✨ App Name</h1>
+                <h1>✨ Side-Piece Finder </h1>
             </div>
 
             <div className="appBody">
