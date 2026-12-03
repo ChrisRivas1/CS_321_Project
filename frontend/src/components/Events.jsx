@@ -208,7 +208,7 @@ function Events({ userid }) {
                 required
               />
             </lable>
-            <lable className="field">Event Date
+            <lable className="field">Event Time
               <input className='textInput'
                 type="time"
                 value={time}
