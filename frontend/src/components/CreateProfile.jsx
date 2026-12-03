@@ -1,6 +1,4 @@
-
 import { useState, Fragment } from "react";
-import { Break } from "three/tsl";
 
 function CreateProfile({ onSave }){
     /*part 1 is creation screen
