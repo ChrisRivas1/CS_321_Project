@@ -1,145 +1,151 @@
 
-
 import { useState, useEffect, useRef } from 'react'
 import './Messages.css'
 
-const initialChats = [
-  {
-    id: 1,
-    name: 'Saina',
-    initials: 'S',
-    color: 'green',
-    unread: true,
-    messages: [
-      {
-        id: 's1',
-        text: 'Hey! When should we meet for the project?',
-        sender: 'them',
-        time: '10:30 AM'
-      }
-    ]
-  },
-  {
-    id: 2,
-    name: 'Azlan',
-    initials: 'A',
-    color: 'pink',
-    unread: true,
-    messages: [
-      {
-        id: 'a1',
-        text: 'How is the frontend coming along?',
-        sender: 'them',
-        time: '11:15 AM'
-      }
-    ]
-  },
-  {
-    id: 3,
-    name: 'Chris',
-    initials: 'C',
-    color: 'purple',
-    unread: false,
-    messages: [
-      {
-        id: 'c1',
-        text: 'Let me know when you are ready to meet!',
-        sender: 'them',
-        time: '12:00 PM'
-      }
-    ]
-  },
-  {
-    id: 4,
-    name: 'Project Group',
-    initials: 'PG',
-    color: 'green',
-    unread: false,
-    messages: [
-      {
-        id: 'p1',
-        text: 'Welcome to the project group chat!',
-        sender: 'them',
-        time: '9:00 AM'
-      }
-    ]
-  }
-]
+function Messages({ userid, recipient }) {
+  return (
+    <MessagePanel
+      key={userid}
+      userid={userid}
+      recipient={recipient}
+    />
+  )
+}
 
-const STORAGE_KEY = 'meeting-app-chats-v1'
+function MessagePanel({ userid, recipient }) {
+  const storageKey = `meeting-messages-${userid}`
 
-function Messages() {
+  const [users, setUsers] = useState([])
+  const [search, setSearch] = useState('')
+  const [activeUser, setActiveUser] = useState(null)
+  const [newMessage, setNewMessage] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [filter, setFilter] = useState('all')
+
+  const bottomRef = useRef(null)
+  const searchRef = useRef(null)
+
   const [chats, setChats] = useState(() => {
     try {
-      const saved = JSON.parse(
-        localStorage.getItem(STORAGE_KEY)
-      )
-
-      return Array.isArray(saved) && saved.length
-        ? saved
-        : initialChats
+      return JSON.parse(
+        localStorage.getItem(storageKey)
+      ) || {}
     } catch {
-      return initialChats
+      return {}
     }
   })
 
-  const [activeId, setActiveId] = useState(null)
-  const [search, setSearch] = useState('')
-  const [filter, setFilter] = useState('all')
-  const [drafts, setDrafts] = useState({})
-  const [showNewChat, setShowNewChat] = useState(false)
-  const [newName, setNewName] = useState('')
-  const bottomRef = useRef(null)
+  // Load actual profiles from the backend.
+  useEffect(() => {
+    async function loadUsers() {
+      setLoading(true)
+      setError('')
 
-  const activeChat = chats.find(
-    chat => chat.id === activeId
-  )
+      try {
+        const response = await fetch(
+          `http://localhost:8000/users/${userid}/candidates`
+        )
 
-  const newMessage = drafts[activeId] || ''
+        if (!response.ok) {
+          throw new Error('Unable to load users.')
+        }
 
+        const data = await response.json()
+
+        setUsers(
+          (data.candidates || []).filter(
+            user => String(user.userid) !== String(userid)
+          )
+        )
+      } catch (error) {
+        setError(error.message)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadUsers()
+  }, [userid])
+
+  // Open the profile selected from Explore.
+  useEffect(() => {
+    if (
+      recipient &&
+      String(recipient.userid) !== String(userid)
+    ) {
+      setActiveUser(recipient)
+      setNewMessage('')
+    }
+  }, [recipient, userid])
+
+  // Save local conversation history.
   useEffect(() => {
     try {
       localStorage.setItem(
-        STORAGE_KEY,
+        storageKey,
         JSON.stringify(chats)
       )
     } catch (error) {
-      console.warn('Unable to save messages', error)
+      console.error('Unable to save messages', error)
     }
-  }, [chats])
+  }, [chats, storageKey])
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({
       behavior: 'smooth',
       block: 'nearest'
     })
-  }, [activeId, chats])
+  }, [chats, activeUser])
 
-  const unreadCount = chats.filter(
-    chat => chat.unread
-  ).length
+  function getInitials(name) {
+    return (name || 'User')
+      .trim()
+      .split(/\s+/)
+      .map(word => word[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase()
+  }
 
-  const filteredChats = chats.filter(chat => {
-    const matchesSearch = chat.name
-      .toLowerCase()
-      .includes(search.toLowerCase())
+  // Combine available profiles and existing conversations.
+  const allUsers = Array.from(
+    new Map(
+      [
+        ...Object.values(chats).map(chat => chat.user),
+        ...users,
+        ...(activeUser ? [activeUser] : [])
+      ].map(user => [String(user.userid), user])
+    ).values()
+  )
+
+  const filteredUsers = allUsers.filter(user => {
+    const query = search.trim().toLowerCase()
+
+    const matchesSearch =
+      (user.name || '').toLowerCase().includes(query) ||
+      (user.username || '').toLowerCase().includes(query)
 
     const matchesFilter =
-      filter === 'all' || chat.unread
+      filter === 'all' ||
+      Boolean(chats[user.userid]?.messages.length)
 
     return matchesSearch && matchesFilter
   })
 
-  function selectChat(id) {
-    setActiveId(id)
+  const activeMessages = activeUser
+    ? chats[activeUser.userid]?.messages || []
+    : []
 
-    setChats(previous =>
-      previous.map(chat =>
-        chat.id === id
-          ? { ...chat, unread: false }
-          : chat
-      )
-    )
+  function selectUser(user) {
+    setActiveUser(user)
+    setNewMessage('')
+  }
+
+  function startNewChat() {
+    setFilter('all')
+    setSearch('')
+    searchRef.current?.focus()
   }
 
   function sendMessage(event) {
@@ -147,11 +153,11 @@ function Messages() {
 
     const text = newMessage.trim()
 
-    if (!text || !activeChat) return
+    if (!text || !activeUser) return
 
     const message = {
       id: crypto.randomUUID(),
-      text,
+      text: text,
       sender: 'me',
       time: new Date().toLocaleTimeString([], {
         hour: 'numeric',
@@ -159,61 +165,18 @@ function Messages() {
       })
     }
 
-    setChats(previous =>
-      previous.map(chat =>
-        chat.id === activeId
-          ? {
-              ...chat,
-              messages: [...chat.messages, message]
-            }
-          : chat
-      )
-    )
-
-    setDrafts(previous => ({
+    setChats(previous => ({
       ...previous,
-      [activeId]: ''
-    }))
-  }
-
-  function createChat(event) {
-    event.preventDefault()
-
-    const name = newName.trim()
-
-    if (!name) return
-
-    const existing = chats.find(
-      chat => chat.name.toLowerCase() === name.toLowerCase()
-    )
-
-    if (existing) {
-      selectChat(existing.id)
-    } else {
-      const id = crypto.randomUUID()
-
-      const chat = {
-        id,
-        name,
-        initials: name
-          .split(/\s+/)
-          .map(word => word[0])
-          .join('')
-          .slice(0, 2)
-          .toUpperCase(),
-        color: 'pink',
-        unread: false,
-        messages: []
+      [activeUser.userid]: {
+        user: activeUser,
+        messages: [
+          ...(previous[activeUser.userid]?.messages || []),
+          message
+        ]
       }
+    }))
 
-      setChats(previous => [chat, ...previous])
-      setActiveId(id)
-    }
-
-    setFilter('all')
-    setSearch('')
-    setNewName('')
-    setShowNewChat(false)
+    setNewMessage('')
   }
 
   return (
@@ -224,15 +187,17 @@ function Messages() {
           <span className="msg-eyebrow">
             YOUR COMMUNITY
           </span>
+
           <h1>Messages</h1>
+
           <p>
-            Stay connected and plan your next meeting.
+            Connect with other users and plan your next meeting.
           </p>
         </div>
 
         <button
           className="msg-primary"
-          onClick={() => setShowNewChat(true)}
+          onClick={startNewChat}
         >
           + New Chat
         </button>
@@ -243,16 +208,18 @@ function Messages() {
         <aside className="msg-sidebar">
 
           <div className="msg-sidebar-header">
-            <h2>Inbox</h2>
+            <h2>People</h2>
+
             <span className="msg-count">
-              {unreadCount} unread
+              {allUsers.length} users
             </span>
           </div>
 
           <input
+            ref={searchRef}
             className="msg-search"
-            placeholder="Search conversations..."
-            aria-label="Search conversations"
+            placeholder="Search users..."
+            aria-label="Search users"
             value={search}
             onChange={event =>
               setSearch(event.target.value)
@@ -260,112 +227,152 @@ function Messages() {
           />
 
           <div className="msg-filters">
+
             <button
               className={filter === 'all' ? 'selected' : ''}
               onClick={() => setFilter('all')}
             >
-              All
+              All Users
             </button>
 
             <button
-              className={filter === 'unread' ? 'selected' : ''}
-              onClick={() => setFilter('unread')}
+              className={filter === 'chats' ? 'selected' : ''}
+              onClick={() => setFilter('chats')}
             >
-              Unread ({unreadCount})
+              Conversations
             </button>
+
           </div>
 
           <div className="msg-chat-list">
 
-            {filteredChats.length === 0 && (
+            {loading && (
               <p className="msg-no-results">
-                No conversations found.
+                Loading users...
               </p>
             )}
 
-            {filteredChats.map(chat => {
+            {error && (
+              <p className="msg-no-results">
+                {error}
+              </p>
+            )}
+
+            {!loading &&
+              !error &&
+              filteredUsers.length === 0 && (
+                <p className="msg-no-results">
+                  No users found.
+                </p>
+              )}
+
+            {filteredUsers.map(user => {
+              const messages =
+                chats[user.userid]?.messages || []
+
               const lastMessage =
-                chat.messages[chat.messages.length - 1]
+                messages[messages.length - 1]
 
               return (
                 <button
-                  key={chat.id}
+                  key={user.userid}
                   className={`msg-chat-item ${
-                    activeId === chat.id ? 'active' : ''
+                    String(activeUser?.userid) ===
+                    String(user.userid)
+                      ? 'active'
+                      : ''
                   }`}
-                  onClick={() => selectChat(chat.id)}
-                  aria-pressed={activeId === chat.id}
+                  onClick={() => selectUser(user)}
                 >
-                  <div className={`msg-avatar ${chat.color}`}>
-                    {chat.initials}
+
+                  <div className="msg-avatar purple">
+                    {getInitials(user.name)}
                   </div>
 
                   <div className="msg-chat-preview">
-                    <strong>{chat.name}</strong>
+                    <strong>{user.name}</strong>
+
                     <p>
-                      {lastMessage?.sender === 'me'
-                        ? 'You: '
-                        : ''}
-                      {lastMessage?.text || 'Start a conversation'}
+                      {lastMessage
+                        ? `You: ${lastMessage.text}`
+                        : 'Start a conversation'}
                     </p>
                   </div>
 
                   <div className="msg-chat-meta">
                     <small>{lastMessage?.time}</small>
-                    {chat.unread && (
-                      <span
-                        className="msg-unread-dot"
-                        aria-label="Unread"
-                      />
-                    )}
                   </div>
+
                 </button>
               )
             })}
+
           </div>
         </aside>
 
         <main className="msg-conversation">
 
-          {!activeChat ? (
+          {!activeUser ? (
+
             <div className="msg-empty">
-              <div className="msg-empty-icon">💬</div>
+
+              <div className="msg-empty-icon">
+                💬
+              </div>
+
               <h2>Your conversations</h2>
+
               <p>
-                Select a conversation to start messaging
-                or create a new chat.
+                Search for a user or select a profile
+                to start a conversation.
               </p>
+
               <button
                 className="msg-primary"
-                onClick={() => setShowNewChat(true)}
+                onClick={startNewChat}
               >
-                Start a conversation
+                Find a user
               </button>
+
             </div>
+
           ) : (
+
             <>
+
               <div className="msg-conversation-header">
 
                 <div className="msg-breadcrumb">
-                  <button onClick={() => setActiveId(null)}>
+
+                  <button
+                    onClick={() => setActiveUser(null)}
+                  >
                     Messages
                   </button>
+
                   <span>›</span>
-                  <span>{activeChat.name}</span>
+                  <span>{activeUser.name}</span>
+
                 </div>
 
                 <div className="msg-contact">
-                  <div
-                    className={`msg-avatar ${activeChat.color}`}
-                  >
-                    {activeChat.initials}
+
+                  <div className="msg-avatar purple">
+                    {getInitials(activeUser.name)}
                   </div>
 
                   <div>
-                    <h2>{activeChat.name}</h2>
-                    <small>Conversation</small>
+                    <h2>{activeUser.name}</h2>
+
+                    <small>
+                      {activeUser.username
+                        ? `@${activeUser.username}`
+                        : 'Conversation'}
+                    </small>
                   </div>
+
                 </div>
+
               </div>
 
               <div
@@ -374,17 +381,27 @@ function Messages() {
                 aria-label="Message history"
                 aria-live="polite"
               >
-                <div className="msg-date">
-                  Conversation history
-                </div>
 
-                {activeChat.messages.length === 0 && (
-                  <p className="msg-no-results">
-                    Say hello to {activeChat.name}!
-                  </p>
+                {activeMessages.length === 0 && (
+
+                  <div className="msg-empty">
+
+                    <div className="msg-avatar purple">
+                      {getInitials(activeUser.name)}
+                    </div>
+
+                    <h2>{activeUser.name}</h2>
+
+                    <p>
+                      Start a conversation with {activeUser.name}!
+                    </p>
+
+                  </div>
+
                 )}
 
-                {activeChat.messages.map(message => (
+                {activeMessages.map(message => (
+
                   <div
                     key={message.id}
                     className={`msg-row ${
@@ -393,30 +410,32 @@ function Messages() {
                         : 'incoming'
                     }`}
                   >
+
                     <div className="msg-bubble">
                       <p>{message.text}</p>
                       <small>{message.time}</small>
                     </div>
+
                   </div>
+
                 ))}
 
                 <div ref={bottomRef} />
+
               </div>
 
               <form
                 className="msg-composer"
                 onSubmit={sendMessage}
               >
+
                 <input
                   type="text"
-                  placeholder={`Message ${activeChat.name}...`}
+                  placeholder={`Message ${activeUser.name}...`}
                   aria-label="Type a message"
                   value={newMessage}
                   onChange={event =>
-                    setDrafts(previous => ({
-                      ...previous,
-                      [activeId]: event.target.value
-                    }))
+                    setNewMessage(event.target.value)
                   }
                 />
 
@@ -427,67 +446,21 @@ function Messages() {
                 >
                   Send ➤
                 </button>
+
               </form>
+
             </>
+
           )}
+
         </main>
+
       </div>
-
-      {showNewChat && (
-        <div
-          className="msg-modal-overlay"
-          onClick={() => setShowNewChat(false)}
-        >
-          <form
-            className="msg-modal"
-            onSubmit={createChat}
-            onClick={event => event.stopPropagation()}
-            onKeyDown={event => {
-              if (event.key === 'Escape') {
-                setShowNewChat(false)
-              }
-            }}
-            role="dialog"
-            aria-modal="true"
-            aria-label="New conversation"
-          >
-            <h2>New conversation</h2>
-            <p>Enter a name to create a local demo chat.</p>
-
-            <input
-              autoFocus
-              placeholder="Enter a name..."
-              aria-label="Contact name"
-              value={newName}
-              onChange={event =>
-                setNewName(event.target.value)
-              }
-            />
-
-            <div className="msg-modal-actions">
-              <button
-                type="button"
-                className="msg-secondary"
-                onClick={() => setShowNewChat(false)}
-              >
-                Cancel
-              </button>
-
-              <button
-                type="submit"
-                className="msg-primary"
-                disabled={!newName.trim()}
-              >
-                Create Chat
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
 
     </section>
   )
 }
 
 export default Messages
+
 
