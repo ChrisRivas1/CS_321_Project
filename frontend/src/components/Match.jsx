@@ -33,16 +33,15 @@ function Match({ userid }) {
     }
 
     return (
-        <div className="matchesScreen">
-            <h2>Your Matches</h2>
+        <div className="profileLayout">
             <div className="matchesList">
                 {matches.map((match) => (
-                    <div className="card matchCard" key={match.userid}>
-                        <div className="profilePicture">👤</div>
-                        <h3>{match.name}, {match.age}</h3>
+                    <div className="sectionCard" key={match.userid}>
+                        <div className="avatar">👤</div>
+                        <h3 className='pageSubtitle'>{match.name}, {match.age}</h3>
                         <div className="tagList">
                             {match.interests.map((interest) => (
-                                <span className="profileTag" key={interest}>{interest}</span>
+                                <span className="appTag" key={interest}>{interest}</span>
                             ))}
                         </div>
                     </div>

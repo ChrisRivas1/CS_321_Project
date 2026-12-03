@@ -417,6 +417,10 @@ body{
   margin-top: 25px;
 }
 
+.matchesList .pageSubtitle{
+  padding-top: 12px;
+}
+
 .matchCard{
   display: flex;
   flex-direction: column;
