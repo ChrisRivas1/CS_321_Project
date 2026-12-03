@@ -52,15 +52,13 @@ function Explore({ userid }) {
 
     function messageScreen(title, message, buttonLabel, onClick) {
         return (
-            <div className="matchScreen">
-                <div className="card">
-                    <h2>{title}</h2>
-                    <p>{message}</p>
-                    <div className="matchButtons">
-                        <button className="editProfileButton" onClick={onClick}>
-                            {buttonLabel}
-                        </button>
-                    </div>
+            <div className="profileLayout">
+                <div className="sectionCard emptyState">
+                    <h2 className='pageTitle'>{title}</h2>
+                    <p className='modalText'>{message}</p>
+                    <button className="appButton btnPrimary" onClick={onClick}>
+                        {buttonLabel}
+                    </button>
                 </div>
             </div>
         );
@@ -71,10 +69,14 @@ function Explore({ userid }) {
         return (
             <div className="modalOverlay" onClick={() => setMatchedUser(null)}>
                 <div className="modal" onClick={(e) => e.stopPropagation()}>
-                    <h2>It's a match! 🎉</h2>
-                    <div className="profilePicture">👤</div>
-                    <p>You and {matchedUser.name} liked each other.</p>
-                    <button className="editProfileButton" onClick={() => setMatchedUser(null)}>
+                    <div className='matchAvatars'>
+                        <div className="avatar">👤</div>
+                        <div className='matchIcon'>🎉</div>
+                        <div className="avatar">👤</div>
+                    </div>
+                    <h2 className='pageTitle'>It's a match!</h2>
+                    <p className='modalText'>You and {matchedUser.name} matched with each other</p>
+                    <button className="appButton btnPrimary btnFull" onClick={() => setMatchedUser(null)}>
                         Keep Swiping
                     </button>
                 </div>
@@ -107,7 +109,7 @@ function Explore({ userid }) {
                     </div>
                 </div>
                 <div className="sectionCard">
-                    <h3 className='sectionTitle'>My Bio</h3>
+                    <h3 className='sectionTitle'>Bio</h3>
                     <p className='bioText'>{candidate.bio ? candidate.bio: "No bio set"}</p>
                 </div> 
                 <div className="sectionCard">
@@ -120,14 +122,14 @@ function Explore({ userid }) {
                 </div>
                 <div className='sectionCard'>
                     <div className="matchButtons">
-                        <button className="passButton" onClick={() => swipe(false)}>✕ Pass</button>
-                        <button className="likeButton" onClick={() => swipe(true)}>♥ Like</button>
+                        <button className="appButton btnPass" onClick={() => swipe(false)}>✕ Pass</button>
+                        <button className="appButton btnMatch" onClick={() => swipe(true)}>♥ Match</button>
                     </div>
                 </div>
             </div>
         </>);
     }
-
+    
     return (
         <>
             {content()}
