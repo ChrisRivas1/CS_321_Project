@@ -1,5 +1,5 @@
-
 import os
+import json
 import logging
 from pathlib import Path
 from typing import Any, Dict, List
@@ -25,15 +25,19 @@ logger = logging.getLogger(__name__)
 
 # PatriotAI configuration
 API_KEY = os.getenv("PATRIOTAI_API_KEY", "").strip()
-API_URL = os.getenv("PATRIOTAI_API_URL", "").strip()
+
+API_URL = os.getenv(
+    "PATRIOTAI_API_URL",
+    "https://apim-n1ai-use-gmun1.azure-api.net/openai/v1/responses"
+).strip()
+
 MODEL = os.getenv("PATRIOTAI_MODEL", "").strip()
 
-# Azure API Management commonly uses this header.
-# Confirm the exact header with PatriotAI documentation.
+# Confirmed by GMU's vendor documentation
 AUTH_HEADER = os.getenv(
     "PATRIOTAI_AUTH_HEADER",
-    "Ocp-Apim-Subscription-Key"
-)
+    "api-key"
+).strip()
 
 
 # Three questions supported by our CS 321 user stories
@@ -85,14 +89,13 @@ def get_profile_context(userid: int) -> Dict[str, Any]:
             detail="Unable to retrieve profile preferences."
         )
 
-    # Only send information relevant to profile assistance.
-    # Do not send names, emails, passwords, or user IDs.
     if not isinstance(profile, dict):
         raise HTTPException(
             status_code=500,
             detail="Unexpected profile data format."
         )
 
+    # Do not send names, emails, passwords, or user IDs.
     return {
         "bio": profile.get("bio"),
         "interests": profile.get("interests", []),
@@ -107,8 +110,8 @@ def build_messages(
     context: Dict[str, Any]
 ) -> List[Dict[str, str]]:
     """
-    Prepare the question and relevant profile context
-    for an OpenAI-compatible chat-completions API.
+    Build the system and user messages for the
+    PatriotAI Responses API.
     """
 
     system_message = (
@@ -122,8 +125,6 @@ def build_messages(
         "Keep your answers encouraging, practical, and concise. "
         "Respond in approximately 100 words or fewer."
     )
-
-    import json
 
     user_message = (
         f"Question: {question}\n\n"
@@ -145,21 +146,53 @@ def build_messages(
 
 def extract_answer(data: Dict[str, Any]) -> str:
     """
-    Extract an answer from a chat-completions-style response.
+    Extract generated text from a Responses API result.
+
+    The API can return multiple output items, with
+    content blocks containing output_text.
     """
 
-    try:
-        content = data["choices"][0]["message"]["content"]
+    # Some compatible implementations include this field.
+    output_text = data.get("output_text")
 
-        if isinstance(content, str) and content.strip():
-            return content.strip()
+    if isinstance(output_text, str) and output_text.strip():
+        return output_text.strip()
 
-    except (KeyError, IndexError, TypeError):
-        pass
+    output = data.get("output", [])
+
+    collected_text = []
+
+    if isinstance(output, list):
+        for item in output:
+            if not isinstance(item, dict):
+                continue
+
+            content = item.get("content", [])
+
+            if not isinstance(content, list):
+                continue
+
+            for block in content:
+                if not isinstance(block, dict):
+                    continue
+
+                if block.get("type") == "output_text":
+                    text = block.get("text")
+
+                    if isinstance(text, str) and text.strip():
+                        collected_text.append(text.strip())
+
+    if collected_text:
+        return "\n".join(collected_text)
+
+    logger.warning(
+        "PatriotAI returned no usable output text. Status: %s",
+        data.get("status", "unknown")
+    )
 
     raise HTTPException(
         status_code=502,
-        detail="PatriotAI returned an unexpected response format."
+        detail="PatriotAI returned no usable text response."
     )
 
 
@@ -168,12 +201,8 @@ async def request_patriotai(
     context: Dict[str, Any]
 ) -> str:
     """
-    Send a request to PatriotAI.
-
-    IMPORTANT:
-    The payload below assumes an OpenAI-compatible
-    chat-completions interface. PatriotAI's exact API
-    route and request format still need confirmation.
+    Send a request to PatriotAI through GMU's
+    documented OpenAI Responses API endpoint.
     """
 
     if not API_KEY:
@@ -198,14 +227,18 @@ async def request_patriotai(
         AUTH_HEADER: API_KEY,
     }
 
+    # Payload based on the vendor's Responses API example.
     payload = {
         "model": MODEL,
-        "messages": messages,
-        "temperature": 0.7,
+        "input": messages,
+        "temperature": 1,
+        "top_p": 1,
+        "stream": False,
+        "store": False,
     }
 
     try:
-        async with httpx.AsyncClient(timeout=30.0) as client:
+        async with httpx.AsyncClient(timeout=60.0) as client:
             response = await client.post(
                 API_URL,
                 headers=headers,
@@ -213,7 +246,6 @@ async def request_patriotai(
             )
 
             response.raise_for_status()
-
             data = response.json()
 
     except httpx.TimeoutException:
@@ -223,16 +255,52 @@ async def request_patriotai(
         )
 
     except httpx.HTTPStatusError as exc:
+        status = exc.response.status_code
+
         logger.error(
             "PatriotAI returned HTTP %s",
-            exc.response.status_code
+            status
         )
+
+        if status == 401:
+            detail = (
+                "PatriotAI authentication failed. "
+                "Check the API key and authentication header."
+            )
+
+        elif status == 403:
+            detail = (
+                "PatriotAI access was denied. "
+                "Check the project's API Access Profile."
+            )
+
+        elif status == 404:
+            detail = (
+                "PatriotAI endpoint was not found. "
+                "Check the API request URL."
+            )
+
+        elif status == 400:
+            detail = (
+                "PatriotAI rejected the request. "
+                "Check the model identifier and request format."
+            )
+
+        elif status == 429:
+            detail = (
+                "PatriotAI rate limit reached. "
+                "Please try again later."
+            )
+
+        else:
+            detail = (
+                "PatriotAI rejected the request. "
+                f"Upstream status: {status}."
+            )
+
         raise HTTPException(
             status_code=502,
-            detail=(
-                "PatriotAI rejected the request. "
-                f"Upstream status: {exc.response.status_code}."
-            )
+            detail=detail
         )
 
     except httpx.RequestError:
@@ -299,3 +367,4 @@ async def ask_profile_assistant(
         question=question,
         answer=answer
     )
+
