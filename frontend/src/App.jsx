@@ -39,7 +39,7 @@ function App() {
     ];
 
     return (
-        <div className="app">
+        <div className="SidePieceFinder">
 
             <div className="appHeader">
                 <h1>✨ App Name</h1>
