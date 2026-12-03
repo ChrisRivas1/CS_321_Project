@@ -7,5 +7,8 @@
 
 ## Backend Run Setup
 1. Git pull/ git clone
-2. cd backend and pip install -r requirements.txt
-3. run python db.py and python main.py
+2. cd backend
+3. Windows: python -m venv venv | Mac/linux: python3 -m venv venv
+4. Windows: .\venv\Scripts\activate | Mac/linux: source ./venv/bin/activate
+5. pip install -r requirements.txt
+7. run python db.py and python main.py
