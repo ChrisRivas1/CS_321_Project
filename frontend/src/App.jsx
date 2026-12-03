@@ -4,7 +4,6 @@ import './App.css'
 import Profile from './components/Profile'
 import Match from './components/Match'
 import Messages from './components/Messages'
-import CreateProfile from './components/CreateProfile';
 import SignIn from './components/SignIn';
 import Events from './components/Events';
 import Explore from './components/Explore';

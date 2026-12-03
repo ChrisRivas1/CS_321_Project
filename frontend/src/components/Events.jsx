@@ -157,74 +157,96 @@ function Events({ userid }) {
   }, [userid]);
 
   return (
-    <div className="eventsScreen">
-      <h2>Events</h2>
-      <button onClick={() => setShowForm(!showForm)}>
-        Create Event
-      </button>
-
+    <>
+    <div className='profileLayout'>
+      <div className='sectionCard profileHeader'>
+        <div className='profileHeaderText'>
+          <h2 className='pageTitle'>Events</h2>
+          <p className='bioText'>Find something to do or setup your own meetup</p>
+        </div>
+        <div className='headerButtons'>
+          <button className="appButton btnPrimary" onClick={() => setShowForm(!showForm)}>
+            Create Event
+          </button>
+        </div>
+      </div>
       {showForm && (
-        <form className="eventForm" onSubmit={createEvent}>
-          <input
-            type="text"
-            placeholder="Event name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-          />
-
-          <textarea
-            placeholder="Description"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            required
-          />
-
-          <input
-            type="text"
-            placeholder="Location"
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            required
-          />
-
-          <input
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            required
-          />
-
-          <input
-            type="time"
-            value={time}
-            onChange={(e) => setTime(e.target.value)}
-            required
-          />
-
-          <button type="submit">Submit Event</button>
+        <div className='sectionCard'>
+          <h3 className='sectionTitle'>New Event</h3>
+          <form className="formStack" onSubmit={createEvent}>
+            <lable className="field">Event Name
+              <input className='textInput'
+                type="text"
+                placeholder="Event name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+            </lable>
+            <lable className="field">Event Description
+              <textarea className='textInput bioInput'
+                placeholder="Tell us about the event..."
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                required
+              />
+            </lable>
+            <lable className="field">Event Location
+              <input className='textInput'
+                type="text"
+                placeholder="Location"
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+                required
+              />
+            </lable>
+            <lable className="field">Event Date
+              <input className='textInput'
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                required
+              />
+            </lable>
+            <lable className="field">Event Date
+              <input className='textInput'
+                type="time"
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
+                required
+              />
+            </lable>
+          <button className="appButton btnPrimary" type="submit">Submit Event</button>
         </form>
+      </div>
       )}
-      <div className="eventSearch">
-        <input
+      <div className='searchRow'>
+        <input className='textInput'
           type="text"
-          placeholder="Search events..."
+          placeholder="Search for events..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <button onClick={() => loadEvents(search)}>
-          Search
+        <button className="appButton btnSecondary" onClick={() => loadEvents(search)}>
+          🔍
         </button>
       </div>
-      <div className="eventsList">
+      {events.length === 0 && (
+        <div className='sectionCard'>
+          <p className='bioText'>No events found.</p>
+        </div>
+      )}
+      <div className='eventsGrid'>
         {events.map((event) => (
-          <div className="card eventCard" key={event.eventid}>
-            <h3>{event.name}</h3>
-            <p>{event.description}</p>
-            <p>Location: {event.location}</p>
-            <p>Date: {event.date}</p>
-            <p>Time: {event.time}</p>
-            <button
+          <div className="sectionCard eventCard" key={event.eventid}>
+            <h3 className='sectionTitle'>{event.name}</h3>
+            <p className='bioText'>{event.description}</p>
+            <div className='eventDetails'>
+              <span>📍 {event.location}</span>
+              <span>🗓️ {event.date}</span>
+              <span>🕑 {event.time}</span>
+            </div>
+            <button className={isAttending(event.eventid) ? "appButton btnSecondary" : "appButton btnPrimary"}
               disabled={!attendees[event.eventid]}
               onClick={() => {
                 if (isAttending(event.eventid)) {
@@ -237,14 +259,15 @@ function Events({ userid }) {
               {isAttending(event.eventid) ? "Leave Event" : "Join Event"}
             </button>
             <div className="eventAttendees">
-              <h4>Attendees</h4>
-
+              <h4 className='sectionSubtitle'>
+                Attendees{attendees[event.eventid] ? `: ${attendees[event.eventid].length}` : ""}
+              </h4>
               {attendees[event.eventid] && (
-                <div>
-                  <p>Total: {attendees[event.eventid].length}</p>
-
+                attendees[event.eventid].length === 0 
+                  ? <p className="bioText">No one yet. Be the first!</p>
+                :<div className='tagList'>
                   {attendees[event.eventid].map((attendee) => (
-                    <p key={attendee.userid}>{attendee.name}</p>
+                    <span className='appTag' key={attendee.userid}>{attendee.name}</span>
                   ))}
                 </div>
               )}
@@ -253,7 +276,11 @@ function Events({ userid }) {
         ))}
       </div>
     </div>
-  );
+    <div className="eventsScreen">
+      <div className="eventsList">
+      </div>
+    </div>
+  </>);
 }
 
 export default Events;

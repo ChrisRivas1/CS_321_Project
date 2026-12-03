@@ -92,7 +92,7 @@ function Profile({ userid }){
         <div className="sectionCard">
             <h3 className='sectionTitle'>My Availability</h3>
             <div className='tagList'>
-                {availability.length === 0 ? <p>None Selected</p>: 
+                {availability.length === 0 ? <p className='bioText'>No availability selected</p>: 
                     availability.map((slot) => (
                         <span className="appTag" key ={`${slot.day} ${slot.period}`}>
                             {slot.day} {slot.period}
@@ -115,7 +115,7 @@ function Profile({ userid }){
                 <div>
                 <h4 className="sectionSubtitle">Relationship Types</h4>
                 <div className="tagList">
-                    {relationships.length === 0 ? <p className="emptyText">None selected</p> :
+                    {relationships.length === 0 ? <p className="bioText">None selected</p> :
                         relationships.map((relationship) => (
                             <span className="appTag" key={relationship}>{relationship}</span>
                         ))
@@ -125,7 +125,7 @@ function Profile({ userid }){
                 <div>
                     <h4 className="sectionSubtitle">Languages</h4>
                     <div className="tagList">
-                        {languages.length === 0 ? <p className="emptyText">None selected</p> :
+                        {languages.length === 0 ? <p className="bioText">None selected</p> :
                             languages.map((language) => (
                                 <span className="appTag" key={language}>{language}</span>
                             ))

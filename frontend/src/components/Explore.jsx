@@ -101,7 +101,7 @@ function Explore({ userid }) {
         const candidate = candidates[index];
 
         return (<>
-            <div className="profileLayout">
+            <div className="profileLayout exploreLayout">
                 <div className='sectionCard profileHeader'>
                     <div className="avatar">👤</div>
                     <div className='profileHeaderText'>

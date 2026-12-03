@@ -736,6 +736,8 @@ button.appTag:hover{
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-height: 100%;
+  justify-content: center;
 }
 
 .sectionCard{
@@ -806,4 +808,43 @@ button.appTag:hover{
   .twoCols{
     grid-template-columns: 1fr;
   }
+}
+
+.searchRow{
+  display: flex;
+  gap: 20px;
+}
+
+.searchRow .textInput{
+  flex: 1;
+}
+
+.eventsGrid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.eventCard{
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.eventCard .sectionTitle{
+  margin: 0;
+}
+
+.eventDetails{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+  color: #c5cae6;
+}
+
+.eventAttendees{
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #38416a;
 }
